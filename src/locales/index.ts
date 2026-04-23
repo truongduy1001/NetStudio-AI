@@ -1,0 +1,212 @@
+export type Language = 'en' | 'vi';
+
+export const translations = {
+  en: {
+    nav: {
+      features: "Features",
+      pricing: "Pricing",
+      docs: "Documentation",
+      signIn: "Sign In",
+      startFree: "Start Free",
+      projects: "Projects",
+      team: "Team",
+      settings: "Settings"
+    },
+    landing: {
+      heroBadge: "Introducing AI Network Validation",
+      heroTitle: "Design networks\nat the speed of thought.",
+      heroDesc: "The intelligent network topology builder. Drag and drop devices, auto-generate addressing plans, and let AI validate your design before deployment.",
+      startBuilding: "Start Building Now",
+      viewDemo: "View Interactive Demo",
+      visualEditorComing: "Visual Editor coming soon to Landing Page. See /editor",
+      aiCopilotTitle: "AI Copilot built right in.",
+      aiCopilotDesc: "Stop struggling to remember subnetting charts. Tell NetStudio what you need in plain English, and watch it generate subnets, assign IPs, and create VLAN logic automatically.",
+      feat1: "Zero-shot topology generation from text prompts",
+      feat2: "Automated IP and VLAN addressing plans",
+      feat3: "Misconfiguration detection before deployment",
+      footer: "© 2026 NetStudio AI. All rights reserved.",
+      you: "You",
+      msg1: "Design a branch office with 3 VLANs and a redundant internet connection.",
+      msg2: "I've structured a branch office topology for you.",
+      msg3: "Generated layout: 2 Routers (HA), 1 Core Switch, 3 Access Switches. IP Plan: 10.1.0.0/16 allocated."
+    },
+    auth: {
+      welcomeBack: "Welcome back",
+      createAccount: "Create an account",
+      noAccount: "Don't have an account? ",
+      hasAccount: "Already have an account? ",
+      signUpFree: "Sign up for free",
+      signInInstead: "Sign in instead",
+      workspaceName: "Workspace Name",
+      emailAddr: "Email address",
+      password: "Password",
+      rememberMe: "Remember me",
+      forgotPwd: "Forgot password?",
+      signIn: "Sign in",
+      createAccBtn: "Create account",
+      continueWith: "Or continue with",
+      byContinuing: "By continuing, you agree to our",
+      tos: "Terms of Service",
+      and: "and",
+      privacy: "Privacy Policy"
+    },
+    dashboard: {
+      projects: "Projects",
+      manageNetworks: "Manage your network topologies and simulations.",
+      newProject: "New Project",
+      searchProjects: "Search projects...",
+      active: "active",
+      statusActive: "Active",
+      statusCompleted: "Completed",
+      statusDraft: "Draft",
+      workspace: "Acme Corp Workspace"
+    },
+    editor: {
+      untitledTopology: "Untitled Topology",
+      deploy: "Deploy",
+      save: "Save",
+      canvas: "Canvas",
+      devices: "Devices",
+      properties: "Properties",
+      copilot: "Copilot"
+    },
+    devices: {
+      routers: "Routers",
+      switches: "Switches",
+      endpoints: "Endpoints",
+      security: "Security",
+      cloud: "Cloud",
+      dragDrop: "Drag and drop devices onto the canvas"
+    },
+    properties: {
+      deviceProps: "Device Properties",
+      deviceName: "Device Name",
+      ipAddress: "IP Address",
+      subnetMask: "Subnet Mask",
+      vlan: "VLAN",
+      notes: "Notes",
+      linkType: "Link Type",
+      status: "Status",
+      aiActions: "AI Actions",
+      subnetPlan: "Subnet Plan",
+      securityAudit: "Security Audit",
+      statusUp: "Active",
+      statusDown: "Inactive",
+      ethernet: "Ethernet",
+      fiber: "Fiber",
+      serial: "Serial",
+      wireless: "Wireless",
+      selectNode: "Select a node or link to view and edit its properties."
+    },
+    copilot: {
+      copilotThread: "Copilot Thread",
+      thinking: "Thinking...",
+      askAi: "Ask AI anything...",
+      initialMsg: "Hello! I am your NetStudio AI Copilot. I can help you design networks, allocate IP addresses, or explain topologies. What would you like to do?"
+    }
+  },
+  vi: {
+    nav: {
+      features: "Tính năng",
+      pricing: "Bảng giá",
+      docs: "Tài liệu",
+      signIn: "Đăng nhập",
+      startFree: "Bắt đầu miễn phí",
+      projects: "Dự án",
+      team: "Nhóm",
+      settings: "Cài đặt"
+    },
+    landing: {
+      heroBadge: "Giới thiệu Tính năng Kiểm duyệt Mạng bằng AI",
+      heroTitle: "Thiết kế mạng\nvới tốc độ của suy nghĩ.",
+      heroDesc: "Công cụ thiết kế cấu trúc mạng thông minh. Kéo thả thiết bị, tự động tạo kế hoạch IP, và để AI kiểm duyệt thiết kế trước khi triển khai.",
+      startBuilding: "Bắt đầu thiết kế",
+      viewDemo: "Xem Demo tương tác",
+      visualEditorComing: "Tính năng chỉnh sửa sẽ sớm có trên trang chủ. Xem /editor",
+      aiCopilotTitle: "Tích hợp sẵn AI Copilot.",
+      aiCopilotDesc: "Không cần vất vả nhớ các bảng chia subnet nữa. Hãy nói cho NetStudio biết bạn cần gì bằng tiếng Việt, và xem AI tự động tạo subnet, gán IP, và tạo logic VLAN.",
+      feat1: "Tự động tạo cấu trúc mạng từ văn bản",
+      feat2: "Kế hoạch phân bổ IP và VLAN tự động",
+      feat3: "Phát hiện cấu hình sai trước khi triển khai",
+      footer: "© 2026 NetStudio AI. Đã đăng ký bản quyền.",
+      you: "Bạn",
+      msg1: "Thiết kế một văn phòng chi nhánh với 3 VLAN và kết nối internet dự phòng.",
+      msg2: "Tôi đã thiết kế cấu trúc mạng chi nhánh cho bạn.",
+      msg3: "Bố cục: 2 Router (HA), 1 Core Switch, 3 Access Switch. Địa chỉ IP: 10.1.0.0/16 đã cấp phát."
+    },
+    auth: {
+      welcomeBack: "Chào mừng trở lại",
+      createAccount: "Tạo tài khoản",
+      noAccount: "Chưa có tài khoản? ",
+      hasAccount: "Đã có tài khoản? ",
+      signUpFree: "Đăng ký miễn phí",
+      signInInstead: "Đăng nhập thay thế",
+      workspaceName: "Tên không gian làm việc",
+      emailAddr: "Địa chỉ email",
+      password: "Mật khẩu",
+      rememberMe: "Ghi nhớ đăng nhập",
+      forgotPwd: "Quên mật khẩu?",
+      signIn: "Đăng nhập",
+      createAccBtn: "Tạo tài khoản",
+      continueWith: "Hoặc tiếp tục với",
+      byContinuing: "Bằng việc tiếp tục, bạn đồng ý với",
+      tos: "Điều khoản dịch vụ",
+      and: "và",
+      privacy: "Chính sách bảo mật"
+    },
+    dashboard: {
+      projects: "Dự án",
+      manageNetworks: "Quản lý hệ thống mạng và mô phỏng của bạn.",
+      newProject: "Dự án mới",
+      searchProjects: "Tìm kiếm dự án...",
+      active: "đang hoạt động",
+      statusActive: "Hoạt động",
+      statusCompleted: "Hoàn thành",
+      statusDraft: "Bản nháp",
+      workspace: "Không gian làm việc Acme"
+    },
+    editor: {
+      untitledTopology: "Cấu trúc chưa đặt tên",
+      deploy: "Triển khai",
+      save: "Lưu",
+      canvas: "Bản vẽ",
+      devices: "Thiết bị",
+      properties: "Thuộc tính",
+      copilot: "Copilot"
+    },
+    devices: {
+      routers: "Bộ định tuyến",
+      switches: "Bộ chuyển mạch",
+      endpoints: "Thiết bị cuối",
+      security: "Bảo mật",
+      cloud: "Đám mây",
+      dragDrop: "Kéo và thả thiết bị vào bản vẽ"
+    },
+    properties: {
+      deviceProps: "Thuộc tính thiết bị",
+      deviceName: "Tên thiết bị",
+      ipAddress: "Địa chỉ IP",
+      subnetMask: "Subnet Mask",
+      vlan: "VLAN",
+      notes: "Ghi chú",
+      linkType: "Loại kết nối",
+      status: "Trạng thái",
+      aiActions: "Hành động AI",
+      subnetPlan: "Phân vùng IP",
+      securityAudit: "Kiểm tra bảo mật",
+      statusUp: "Hoạt động",
+      statusDown: "Tạm ngưng",
+      ethernet: "Cáp đồng",
+      fiber: "Cáp quang",
+      serial: "Serial",
+      wireless: "Không dây",
+      selectNode: "Chọn một thiết bị hoặc kết nối để xem và chỉnh sửa thuộc tính."
+    },
+    copilot: {
+      copilotThread: "Luồng Copilot",
+      thinking: "Đang suy nghĩ...",
+      askAi: "Hỏi AI bất cứ điều gì...",
+      initialMsg: "Xin chào! Tôi là Trợ lý AI NetStudio của bạn. Tôi có thể giúp bạn thiết kế mạng, phân bổ địa chỉ IP hoặc giải thích cấu trúc. Bạn muốn làm gì?"
+    }
+  }
+};
