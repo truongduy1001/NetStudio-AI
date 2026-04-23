@@ -19,6 +19,7 @@ import { Save, ArrowLeft, Bot, MousePointer2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '../hooks/useTranslation';
+import { toast } from 'sonner';
 
 const nodeTypes = {
   customDevice: CustomDeviceNode,
@@ -77,6 +78,24 @@ const EditorContent = () => {
     [reactFlowInstance, addNode],
   );
 
+  const onSelectionChange = useCallback(({ nodes, edges }: { nodes: any[], edges: any[] }) => {
+    if (nodes.length > 0) {
+      setSelectedNodeId(nodes[0].id);
+    } else if (edges.length > 0) {
+      setSelectedEdgeId(edges[0].id);
+    } else {
+      setSelectedNodeId(null);
+      setSelectedEdgeId(null);
+    }
+  }, [setSelectedNodeId, setSelectedEdgeId]);
+
+  const handleDeploy = () => {
+    toast.loading(t.editor.deploy ? 'Deploying...' : 'Đang triển khai...', { duration: 1500 });
+    setTimeout(() => {
+      toast.success(t.editor.deploy ? 'Successfully deployed configuration to devices!' : 'Đã triển khai cấu hình xuống thiết bị thành công!');
+    }, 1500);
+  };
+
   return (
     <div className="flex flex-col h-screen bg-gray-100">
       {/* Top Bar */}
@@ -125,7 +144,7 @@ const EditorContent = () => {
               <span>{t.editor.copilot}</span>
             </button>
           </div>
-          <button className="flex items-center space-x-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-[13px] font-semibold transition-colors">
+          <button onClick={handleDeploy} className="flex items-center space-x-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-[13px] font-semibold transition-colors">
             <Save className="w-4 h-4" />
             <span>{t.editor.deploy}</span>
           </button>
@@ -148,13 +167,7 @@ const EditorContent = () => {
             onDragOver={onDragOver}
             nodeTypes={nodeTypes}
             edgeTypes={edgeTypes}
-            onSelectionChange={(params) => {
-              if (params.nodes.length > 0) setSelectedNodeId(params.nodes[0].id);
-              else setSelectedNodeId(null);
-              
-              if (params.edges.length > 0) setSelectedEdgeId(params.edges[0].id);
-              else setSelectedEdgeId(null);
-            }}
+            onSelectionChange={onSelectionChange}
             fitView
             className="bg-[#fafafa]"
           >

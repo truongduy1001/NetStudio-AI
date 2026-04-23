@@ -3,10 +3,12 @@ import { LandingPage } from './pages/LandingPage';
 import { AuthPage } from './pages/Auth';
 import { DashboardPage } from './pages/Dashboard';
 import { EditorPage } from './pages/Editor';
+import { Toaster } from 'sonner';
 
 function App() {
   return (
     <Router>
+      <Toaster position="top-center" richColors />
       <Routes>
         {/* Phase 4: Public Marketing and Auth */}
         <Route path="/" element={<LandingPage />} />

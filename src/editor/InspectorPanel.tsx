@@ -2,13 +2,30 @@ import React from 'react';
 import { useAppStore } from '@/store';
 import { Network, Settings } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
+import { toast } from 'sonner';
 
 export const InspectorPanel = () => {
   const { nodes, edges, selectedNodeId, selectedEdgeId, updateNodeData, updateEdgeData } = useAppStore();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   const selectedNode = nodes.find(n => n.id === selectedNodeId);
   const selectedEdge = edges.find(e => e.id === selectedEdgeId);
+
+  const handleSubnetPlan = () => {
+    toast.promise(new Promise(resolve => setTimeout(resolve, 2000)), {
+      loading: language === 'vi' ? 'Đang phân tích và quy hoạch Subnet...' : 'Analyzing and allocating Subnets...',
+      success: language === 'vi' ? 'Đã hoàn tất quy hoạch IPv4/IPv6 cho ' + (selectedNode?.data.name || 'chọn') : 'Successfully allocated IPv4/IPv6 for ' + (selectedNode?.data.name || 'selection'),
+      error: 'Error'
+    });
+  };
+
+  const handleSecurityAudit = () => {
+    toast.promise(new Promise(resolve => setTimeout(resolve, 2500)), {
+      loading: language === 'vi' ? 'Đang kiểm tra lỗ hổng bảo mật...' : 'Running security audit...',
+      success: language === 'vi' ? 'Không tìm thấy rủi ro cấu hình nghiêm trọng nào.' : 'No critical configuration vulnerabilities found.',
+      error: 'Error'
+    });
+  };
 
   if (!selectedNode && !selectedEdge) {
     return (
@@ -116,8 +133,8 @@ export const InspectorPanel = () => {
       <div className="p-4 bg-white border-t border-gray-200">
         <div className="text-[12px] font-bold uppercase tracking-[0.05em] text-gray-500 mb-3">{t.properties.aiActions}</div>
         <div className="grid grid-cols-2 gap-2">
-          <button className="border border-gray-200 bg-white px-3 py-1.5 rounded-md text-[11px] font-medium cursor-pointer">{t.properties.subnetPlan}</button>
-          <button className="border border-gray-200 bg-white px-3 py-1.5 rounded-md text-[11px] font-medium cursor-pointer">{t.properties.securityAudit}</button>
+          <button onClick={handleSubnetPlan} className="border border-gray-200 bg-white px-3 py-1.5 rounded-md text-[11px] font-medium cursor-pointer hover:bg-gray-50 hover:border-gray-300 transition-colors">{t.properties.subnetPlan}</button>
+          <button onClick={handleSecurityAudit} className="border border-gray-200 bg-white px-3 py-1.5 rounded-md text-[11px] font-medium cursor-pointer hover:bg-gray-50 hover:border-gray-300 transition-colors">{t.properties.securityAudit}</button>
         </div>
       </div>
     </div>

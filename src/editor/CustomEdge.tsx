@@ -1,6 +1,6 @@
 import React from 'react';
-import { BaseEdge, EdgeProps, getBezierPath, getSmoothStepPath } from '@xyflow/react';
-import { LinkData } from '@/types';
+import { BaseEdge, EdgeProps, getSmoothStepPath } from '@xyflow/react';
+import { TopologyEdge } from '@/types';
 
 export const CustomEdge = ({
   id,
@@ -12,7 +12,7 @@ export const CustomEdge = ({
   targetPosition,
   data,
   selected,
-}: EdgeProps<LinkData>) => {
+}: EdgeProps<TopologyEdge>) => {
   const [edgePath] = getSmoothStepPath({
     sourceX,
     sourceY,

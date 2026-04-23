@@ -57,7 +57,11 @@ export const DashboardPage = () => {
           </div>
           <Link 
             to="/editor"
-            onClick={() => setCurrentProject({ id: 'new', name: t.editor.untitledTopology, updatedAt: new Date().toISOString() })}
+            onClick={() => {
+              setCurrentProject({ id: 'new', name: t.editor.untitledTopology, updatedAt: new Date().toISOString() });
+              useAppStore.getState().setNodes([]);
+              useAppStore.getState().setEdges([]);
+            }}
             className="flex items-center space-x-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium shadow-sm active:shadow-none active:translate-y-px transition-all"
           >
             <Plus className="w-4 h-4" />
@@ -91,7 +95,19 @@ export const DashboardPage = () => {
             <Link 
               to="/editor" 
               key={project.id}
-              onClick={() => setCurrentProject({ id: project.id, name: project.name, updatedAt: new Date().toISOString() })}
+              onClick={() => {
+                setCurrentProject({ id: project.id, name: project.name, updatedAt: new Date().toISOString() });
+                // Load mock data
+                useAppStore.getState().setNodes([
+                  { id: 'cloud-1', type: 'customDevice', position: { x: 400, y: 100 }, data: { name: 'Internet', type: 'cloud', ipAddress: '8.8.8.8' } },
+                  { id: 'router-1', type: 'customDevice', position: { x: 400, y: 250 }, data: { name: 'Core Router', type: 'router', hostname: 'RTR-CORE-01', ipAddress: '10.0.0.1', subnetMask: '255.255.255.0' } },
+                  { id: 'switch-1', type: 'customDevice', position: { x: 400, y: 400 }, data: { name: 'Main Switch', type: 'switch', hostname: 'SW-MAIN-01', vlan: '10,20,30' } }
+                ]);
+                useAppStore.getState().setEdges([
+                  { id: 'e-cloud-router', source: 'cloud-1', target: 'router-1', type: 'customEdge', data: { type: 'fiber', status: 'up' } },
+                  { id: 'e-router-switch', source: 'router-1', target: 'switch-1', type: 'customEdge', data: { type: 'ethernet', status: 'up' } }
+                ]);
+              }}
               className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-blue-600 hover:shadow-md transition-all flex flex-col"
             >
               <div className="h-32 bg-gray-50 border-b border-gray-100 p-4 relative overflow-hidden group-hover:bg-blue-50 transition-colors flex items-center justify-center">

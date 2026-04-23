@@ -1,6 +1,6 @@
 import { Edge, Node } from '@xyflow/react';
 
-export interface DeviceData {
+export interface DeviceData extends Record<string, unknown> {
   name: string;
   type: 'router' | 'switch' | 'firewall' | 'server' | 'pc' | 'ap' | 'cloud' | 'printer' | 'nas';
   hostname?: string;
@@ -11,7 +11,7 @@ export interface DeviceData {
   notes?: string;
 }
 
-export interface LinkData {
+export interface LinkData extends Record<string, unknown> {
   type: 'ethernet' | 'fiber' | 'serial' | 'wireless';
   bandwidth?: string;
   status?: 'up' | 'down';

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
-import { DeviceData } from '@/types';
+import { TopologyNode } from '@/types';
 import { DeviceIcon } from '@/components/DeviceIcon';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store';
 
-export const CustomDeviceNode = ({ id, data, selected }: NodeProps<DeviceData>) => {
+export const CustomDeviceNode = ({ id, data, selected }: NodeProps<TopologyNode>) => {
   const isSelected = selected;
   return (
     <div className={cn(
